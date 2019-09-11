@@ -340,10 +340,10 @@ Once deployment has been successful, use Postman or any similar tool to invoke t
 
 * Ensure that you have deployed your AWS gateway to production as changes to the API Gateway are not applied until the gateway it is deployed. If unsure of how to do this or whether it is safe to deploy, please speak to:
 Technical Team:
-      * Rashmi Shetty [rashmi.shetty@hackney.gov.uk]
-      * Mirela Georgieva [mirela.georgieva@hackney.gov.uk] 
-      * Selwyn Preston [selwyn.preston@hackney.gov.uk]
-      * Matthew Keyworth [matthew.keyworth@hackney.gov.uk]
+  * Rashmi Shetty [rashmi.shetty@hackney.gov.uk]
+  * Mirela Georgieva [mirela.georgieva@hackney.gov.uk] 
+  * Selwyn Preston [selwyn.preston@hackney.gov.uk]
+  * Matthew Keyworth [matthew.keyworth@hackney.gov.uk]
 
 * Ensure that you have an API key as described above. 
 * Test for a main endpoint (one that retrieves data) and the health check endpoint - both of them should be successfully invoked for testing to pass. 
@@ -351,8 +351,8 @@ Technical Team:
 ## Making decisions about APIs
 
 ICT DMT agreed the API standards in autumn 2019 in line with commonly used approaches, particularly:
-     * 12 factor development principles
-     * GDS API standards
+  * 12 factor development principles
+  * GDS API standards
 
 Any revisions to the API standard or the principles within the Playbook only take effect when they are agreed by ICT DMT. 
 
