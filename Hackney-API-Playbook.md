@@ -1,4 +1,4 @@
-# Welcome to the API-Playbook-v2 wiki!
+# Welcome to the API-Playbook-v2
 
 ## API Implementation Guide - Playbook v2
 
