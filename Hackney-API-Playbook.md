@@ -1,4 +1,4 @@
-# Welcome to the API-Playbook-v2
+# Welcome to the API-Playbook-v2 - [beta version]
 
 ## API Implementation Guide - Playbook v2
 
@@ -16,7 +16,7 @@ Contents
 - [Development approach](#development-approach)
      - [Boilerplate Code](#boilerplate-code)
      - [Containerisation](#containersation)
-     - [Test Driven Development](#test-driven-development)
+     - [TDD - Test Driven Development](#test-driven-development)
         - [How to write good TDDs](#how-to-write-good-TDDs)
      - [Working with housing data - Universal housing simulator](#universal-housing-simulator)
      - [Folder Structure](#folder-structure)
@@ -107,9 +107,9 @@ Your API will need to meet the following standards for it to be accepted into se
 9. You have a clear and secure method of managing access, keys, authentication, users and versioning
 10. The API is developed to the principles in the Playbook and any exceptions have been agreed in advance
 
-### Development approach
+## Development approach
 
-1.  Boilerplate Code
+###  Boilerplate Code
 
 **The principle: re-use our boilerplate code unless you can provide clear reasons it doesn’t meet your needs.**
 
@@ -121,11 +121,11 @@ A template is provided on Github that forms the basis for all APIs. This base AP
 * Project mentions in the docker-related files and CircleCI configuration
 * Create a public GitHub repo (ensure no secrets are submitted)
 
-2. Containerisation
+###  Containerisation
 
 All APIs are run in a containerised environment, each solution (main and tests) do contain a The docker entry point is the docker-compose file and with its current setup it allows to build the project alongside an instance of the UH simulator. The Docker file contained in the base API should be updated to reflect the details of the project it is being used for. More information on how we use [Docker](https://docs.google.com/document/d/16HyKtQtUBjz-W9HwIPF4T-CnSe1m8poqCilRtRohZmQ/edit#heading=h.6jjvle8n1rck)
 
-3. TDD (Test Driven Development)
+### TDD - Test Driven Development
 We use the Test Driven Development methodology when writing new code, as it makes it easier to build functionality progressively, helps reduce error rate in production, and helps prevent against feature regressions after changes. We use Clean Architecture principles which allows us to easily test each unit of our applications.
  
 * How to write good TDDs
@@ -141,7 +141,7 @@ The tests you write should drive the code produced, not the other way around - Y
        * Test for a successful, empty response.
        * Test for a scenario when exception is thrown.
 
-4. Working with housing data (Universal housing simulator)
+### Working with housing data (Universal housing simulator)
 
 A simulated testing version of UHT and UHW live databases - the integrated housing management application - is available for developers. The purpose of the simulator is to provide a mirror of the UH database structure and schema. It is used for testing purposes so we wouldn’t interact with the actual UHW and UHT database.
  
@@ -166,7 +166,7 @@ Once APIs are deployed to our development environment, we use an AWS RDS version
 
 The UH simulator DB was produced and maintained via a Ruby project. More on how it works can be found here.  
 
-5. Folder structure
+### Folder structure
 
 Principle: Structure your APIs in this way so that Hackney can support them, unless there is good reason not to
 Based on this Clean Architecture methodology, our project folders are structured in the following way: 
@@ -198,7 +198,7 @@ All of the above classes are grouped per version. (e.g. all of the above folders
 
 [Example test project folder hierarchy:](https://drive.google.com/a/hackney.gov.uk/file/d/1arYqOD_A4CcYLkpLgUkoVBFreEPn7TBq/view?usp=sharing)
 
-6. End-to-end testing (pre-deployment)
+### End-to-end testing (pre-deployment)
 
 _Principle: Tests are automated wherever possible including smoke testing, regression testing, lint testing, contract testing._
 
@@ -211,7 +211,7 @@ Testing against real anonymised data will provide confidence in the sturdiness o
 By default, building the project via docker-compose will create images of the project itself and the UH simulator loaded with anonymised data. We are also exploring with the idea of using a single instance of the UH Simulator hosted in RDS, though both methods of accessing the data source would be equivalent in terms of functionality.
 
 
-### Hosting
+## Hosting
 
 _Principle: The API is hosted by Hackney’s AWS account unless there is a good reason not to. _
 
@@ -357,31 +357,31 @@ ICT DMT agreed the API standards in autumn 2019 in line with commonly used appro
 Any revisions to the API standard or the principles within the Playbook only take effect when they are agreed by ICT DMT. 
 
 The design of a Platform API needs to be agreed with:
-    * API Platform Product Owner.
-    * The Data and Insight team manager
-    * The Product Owner for the service
-    * Applications Management (where it connects to a live business system)
-    * ICT technical architecture and security
-    * Information governance
+  * API Platform Product Owner.
+  * The Data and Insight team manager
+  * The Product Owner for the service
+  * Applications Management (where it connects to a live business system)
+  * ICT technical architecture and security
+  * Information governance
 
 
 The design of a Service API needs to be agreed with:
-    * API Platform Product Owner
-    * The Product Owner for the service
-    * Applications Management (where it connects to a live business system)
-    * ICT technical architecture and security
-    * Information governance (where it deals with personally-identifiable information)
+  * API Platform Product Owner
+  * The Product Owner for the service
+  * Applications Management (where it connects to a live business system)
+  * ICT technical architecture and security
+  * Information governance (where it deals with personally-identifiable information)
 
 Before the first deployment, you need a change management request (CMR) agreed by the relevant teams. This is likely to require a conversation, including:
-    * API Platform Product Owner
-    * The Product Owner for the service
-    * Applications Management
-    * ICT technical architecture and security
-    * Information governance
+ * API Platform Product Owner
+ * The Product Owner for the service
+ * Applications Management
+ * ICT technical architecture and security
+ * Information governance
 
 Subsequent deployments can be made without further change control except where they may have an additional impact on the live environment or architecture of the API or the service. 
 
 An API will be assessed against the standard:
-   * When a developer review individual pull requests
-   * As part of the Service Standard assessment, and then published on the API portal 
+ * When a developer review individual pull requests
+ * As part of the Service Standard assessment, and then published on the API portal 
 
