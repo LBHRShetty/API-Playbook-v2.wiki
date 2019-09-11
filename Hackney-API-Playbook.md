@@ -1,32 +1,46 @@
-Welcome to the API-Playbook-v2 wiki!
+# Welcome to the API-Playbook-v2 wiki!
 
-API Implementation Guide - Playbook v2
-Product Owner
-Rashmi Shetty [rashmi.shetty@hackney.gov.uk]
+## API Implementation Guide - Playbook v2
+
+### Product Owner
+* Rashmi Shetty [rashmi.shetty@hackney.gov.uk]
 
 Contents
 
-
 - [Introduction](#introduction)
-  - [Open source on GitHub](#open-source-on-GitHub)
-  - [Follow the API Guidelines](#follow-the-api-guidelines)
-  - [Test-driven approach](#test-driven-approach)
-  - [12 Factor](#12-factor)
-- [Monitoring](#monitoring)
-  - [Centralised logging](#centralised-logging)
-  - [Centralised application performance monitoring](#centralised-application-performance-monitoring)
-  - [Centralised uptime monitoring](#centralised-uptime-monitoring)
-  - [Centralised exception logging](#centralised-exception-logging)
-  - [Health Checks](#health-checks)
-- [Containers](#containers)
+  - [When to write an API](#when-to-write-an-api)
+  - [Establishing the user need](#establishing-the-user-need)
+- [Designing your API](#designing-your-api)
+- [Building your API](#building-your-api)
+     - [API Standards](#api-standards)
+- [Development approach](#development-approach)
+     - [Boilerplate Code](#boilerplate-code)
+     - [Containerisation](#containersation)
+     - [Test Driven Development](#test-driven-development)
+        - [How to write good TDDs](#how-to-write-good-TDDs)
+     - [Working with housing data - Universal housing simulator](#universal-housing-simulator)
+     - [Folder Structure](#folder-structure)
+     - [End-to-end testing](#end-to-end-testing)
 - [Hosting](#hosting)
-  - [ECS](#ecs)
-  - [API Gateway](#api-gateway)
-  - [Developing for ECS](#developing-for-ecs)
-  - [Future](#future)
-- [Deployment pipeline](#deployment-pipeline)
-- [Documentation standards](#documentation-standards)
-  - [Swagger](#swagger)
+            - [Current infrastructure architecture](#current-infrastructure-architecture)
+            - [Infrastructure as code](#infrastructure-as-code)
+            - [ECS](#ecs)
+     - [API Gateway](#api-gateway)
+     - [Monitoring tools](#monitoring-tools)
+            - [Centralised logging](#centralised-logging)
+            - [Centralised uptime monitoring](#centralised-uptime-monitoring)
+     - [Deploying your API](#deploying-your-api)
+            - [CI/CD Pipeline](#ci-cd-pipeline)
+            - [Pre-deployment](#pre-deployment)
+            - [Our deployment pipeline](#our-deployment-pipeline)
+                    - [Branching](#branching)
+                    - [Automated deployment](#automated-deployment)
+            - [Our deployment pipeline](#our-deployment-pipeline)
+     - [End-to-end Testing (Post-deployment)](#end-to-end-testing)
+            - [Pre-requirements](#pre-requirements)
+- [CheckList)](#checklist)
+- [Making decisions about APIs)](#making-decisions-about-apis)
+
 
 ## Introduction
 
@@ -47,7 +61,7 @@ The image below illustrates the target architecture: [Architecture](https://driv
 We’ve written about [what we’ve learnt about APIs](https://docs.google.com/document/d/10C2Ly0uhZ35g-p1215rJhKoRtWkKns5ax2gWOkGDglA/edit) and why we’ve adopted this approach. 
 
 
-## When to write an API
+### When to write an API
 
 We want our data to be available via REST API wherever there is a user need. We are prioritising making data available via APIs where:
 1. Existing line of business applications enable us to develop APIs
@@ -72,14 +86,14 @@ We typically record the user need through user stories, but this can be decided 
 
 On occasion, we will identify a user need for a platform API that hasn’t yet been fulfilled. This may mean we need to develop an API without a full understanding of the user need, meaning this will need to be iterated subsequently. The API Platform Product Owner makes these decisions on a case-by-case basis, in collaboration with the delivery managers and Data and Insight Manager. 
 
-### Designing your API
+## Designing your API
 
 We have provided advice and guidance on how to design your API: 
 [Design your API](https://github.com/LBHackney-IT/API-Playbook/blob/master/api-guidelines/design-principles.md)
 
-### Building your API
+## Building your API
 
-API Standards
+### API Standards
 
 Your API will need to meet the following standards for it to be accepted into service:
 1. There is clear evidence of user need - the API provides the data needed to power one or more digital services.
@@ -93,9 +107,9 @@ Your API will need to meet the following standards for it to be accepted into se
 9. You have a clear and secure method of managing access, keys, authentication, users and versioning
 10. The API is developed to the principles in the Playbook and any exceptions have been agreed in advance
 
-## Development approach
+### Development approach
 
-### Boilerplate Code
+1.  Boilerplate Code
 
 **The principle: re-use our boilerplate code unless you can provide clear reasons it doesn’t meet your needs.**
 
@@ -107,11 +121,11 @@ A template is provided on Github that forms the basis for all APIs. This base AP
 * Project mentions in the docker-related files and CircleCI configuration
 * Create a public GitHub repo (ensure no secrets are submitted)
 
-### Containerisation
+2. Containerisation
 
 All APIs are run in a containerised environment, each solution (main and tests) do contain a The docker entry point is the docker-compose file and with its current setup it allows to build the project alongside an instance of the UH simulator. The Docker file contained in the base API should be updated to reflect the details of the project it is being used for. More information on how we use [Docker](https://docs.google.com/document/d/16HyKtQtUBjz-W9HwIPF4T-CnSe1m8poqCilRtRohZmQ/edit#heading=h.6jjvle8n1rck)
 
-### TDD (Test Driven Development)
+3. TDD (Test Driven Development)
 We use the Test Driven Development methodology when writing new code, as it makes it easier to build functionality progressively, helps reduce error rate in production, and helps prevent against feature regressions after changes. We use Clean Architecture principles which allows us to easily test each unit of our applications.
  
 * How to write good TDDs
@@ -120,14 +134,14 @@ We use the Test Driven Development methodology when writing new code, as it make
 
 The tests you write should drive the code produced, not the other way around - You should always first write the test, see it fail and then write the minimal necessary code to make it pass. Then you can work on refactoring it while making sure the test keeps passing. This ensures that all code written has test coverage. 
 
-* We use currently nUnit and Moq frameworks for TDD however we welcome other frameworks as well such as xUnit,MSTest etc for .net core.
-* Tests per class need to cover both ‘happy’ and ‘sad’ scenarios
-* Tests that need to be included are (but not limited to):
-     * Test for a successful, populated response.
-     * Test for a successful, empty response.
-     * Test for a scenario when exception is thrown.
+   * We use currently nUnit and Moq frameworks for TDD however we welcome other frameworks as well such as xUnit,MSTest etc for .net core.
+       * Tests per class need to cover both ‘happy’ and ‘sad’ scenarios
+       * Tests that need to be included are (but not limited to):
+       * Test for a successful, populated response.
+       * Test for a successful, empty response.
+       * Test for a scenario when exception is thrown.
 
-### Working with housing data (Universal housing simulator)
+4. Working with housing data (Universal housing simulator)
 
 A simulated testing version of UHT and UHW live databases - the integrated housing management application - is available for developers. The purpose of the simulator is to provide a mirror of the UH database structure and schema. It is used for testing purposes so we wouldn’t interact with the actual UHW and UHT database.
  
@@ -135,10 +149,11 @@ A simulated testing version of UHT and UHW live databases - the integrated housi
 
 
 The project produces two versions:
-* an empty one, used as part of TDD 
-* a ‘loaded’ one containing real anonymised data
+     * an empty one, used as part of TDD 
+     * a ‘loaded’ one containing real anonymised data
 
 Those versions are saved in images in an ECR repository.  The docker-compose.yml file specifies the image that the given API is pointing to. Example is provided below:
+
 [docker-compose yml](https://drive.google.com/a/hackney.gov.uk/file/d/1TEaUKmpYzXO1ngVemhhuyqmeBQObKpRB/view?usp=sharing)
 
 **_We always specify the image tag after the name of the repository_**. Not doing so would make your API use the latest available image, which might have breaking changes. 
@@ -151,7 +166,7 @@ Once APIs are deployed to our development environment, we use an AWS RDS version
 
 The UH simulator DB was produced and maintained via a Ruby project. More on how it works can be found here.  
 
-### Folder structure
+5. Folder structure
 
 Principle: Structure your APIs in this way so that Hackney can support them, unless there is good reason not to
 Based on this Clean Architecture methodology, our project folders are structured in the following way: 
@@ -183,7 +198,7 @@ All of the above classes are grouped per version. (e.g. all of the above folders
 
 [Example test project folder hierarchy:](https://drive.google.com/a/hackney.gov.uk/file/d/1arYqOD_A4CcYLkpLgUkoVBFreEPn7TBq/view?usp=sharing)
 
-### End-to-end testing (pre-deployment)
+6. End-to-end testing (pre-deployment)
 
 _Principle: Tests are automated wherever possible including smoke testing, regression testing, lint testing, contract testing._
 
@@ -234,15 +249,16 @@ We use [New Relic](https://newrelic.com/) as a centralised application performan
 We use [StatusCake](https://www.statuscake.com/) as a centralised uptime monitoring service, as it's a more cost effective solution than competitors for basic service.We configure it to make a simple HTTPS request to an endpoint in each application in each environment, every minute, to track uptime of our services. If the applications go down, automated alerts are sent to responsible team members. This lets them know when they need to take action, and informs them of potential problems in their production environments before users have to raise issues. [StatusCake Setup Guide]https://docs.google.com/document/d/1I-8YXnXSDyOol85KlL5ALdxRm92gi2hWzXRIj3tyq2M/edit
 This is directly integrated with Slack channel named as api-healthchecks.
 
+
+
+## Deploying your API
+
 ### CI/CD Pipeline
 
 _**Principle: Use Circle CI/CD pipeline to run automated tests and integrate changes into the primary shared repository early and often unless there is good reasons not to.**_
 
 We use CircleCI for CI/CD pipeline. 
 More information on it [CircleCI](https://docs.google.com/document/d/1-wWbNTy60dzVv5w5Cx2s_WADCiRmW8jnTtUTkNaH2Jo/edit)
-
-## Deploying your API
-
 ### Pre-deployment
 
 Our base API repository already contains a CircleCI folder with a yml file. All api name references need to be changed to the name of the API you are working on.
@@ -299,6 +315,8 @@ Ensure that your API has the correct DB connection string in AWS parameter store
 
 **Ensure that the CircleCI deployment workflow authorization step has been completed**. Deployment to production will NOT occur until a manual authorization has been provided in the CircleCI console. Please see below:
 
+[Circle CI](https://drive.google.com/a/hackney.gov.uk/file/d/1dSGhsTZQHLWy8aTJ3gNpeg2tSSfOMClV/view?usp=sharing)
+
 To authorize, click on the underlined step above and authorize the deployment.
 
 Once deployment has been successful, use Postman or any similar tool to invoke the endpoint.
@@ -308,6 +326,8 @@ Once deployment has been successful, use Postman or any similar tool to invoke t
    3. On the left side, choose ‘Stages’
    4. Choose the stage, which you want and navigate to your API resource
    5. Copy the invoke URL and replace the ‘{proxy}’ part with the path of the endpoint you wish to invoke’.
+
+[AWS Stage](https://drive.google.com/a/hackney.gov.uk/file/d/16wnJkiQjxwPqNR1Wc0szuEodrr3MFS7X/view?usp=sharing)
 
 * In order to test an API via Postman (or similar), you will require an API key. This guide outlines the steps in order to obtain an API key.
 
