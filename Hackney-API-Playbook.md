@@ -63,7 +63,10 @@ Contents
 [[Making decisions about APIs|]
 
 ### Introduction
+
 We have two types of API in Hackney: a set of ‘platform APIs’ which present master data about our people and properties and ‘service APIs’ that provide the information required to enable the delivery of a digital service to our residents and businesses. 
+
+In other words Platform APIs are data-driven, domain modelled which are built with reusability in mind where as Service APIs are specific to given service only which Platform APIs are unable to cater, These service APIs will directly extract data from specific datasource when required. We require Platform APIs to be as generic as possible in order to meet the needs for services and at the same time to be reusable and consistent. 
 
 We’ve reached this position after exploring different levels of granularity for our APIs and determining that this is the optimum model for:
 
@@ -74,6 +77,7 @@ We’ve reached this position after exploring different levels of granularity fo
 APIs can be written by any person or agency working under contract to the London Borough of Hackney. Platform APIs are managed by the API Platform Product Owners whilst service APIs are the responsibility of the application manager or software vendor that is responsible for the service. 
 
 The image below illustrates the target architecture:
+
 [Architecture](https://drive.google.com/file/d/1z_AhMogTYDW38i58TwMDHEA-3LASy1gC/edit)
 
 We’ve written about [what we’ve learnt about APIs](https://docs.google.com/document/d/10C2Ly0uhZ35g-p1215rJhKoRtWkKns5ax2gWOkGDglA/edit) and why we’ve adopted this approach. 
