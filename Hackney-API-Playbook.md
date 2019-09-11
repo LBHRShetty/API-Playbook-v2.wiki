@@ -153,48 +153,56 @@ We use the Test Driven Development methodology when writing new code, as it make
 Always follow the triple ‘A’ structure - Arrange, Act, Assert
 
 The tests you write should drive the code produced, not the other way around - You should always first write the test, see it fail and then write the minimal necessary code to make it pass. Then you can work on refactoring it while making sure the test keeps passing. This ensures that all code written has test coverage. 
-We use nUnit and Moq frameworks for TDD
-Tests per class need to cover both ‘happy’ and ‘sad’ scenarios
-Tests that need to be included are (but not limited to):
-Test for a successful, populated response
-Test for a successful, empty response
-Test for a scenario when exception is thrown
 
-Working with housing data (Universal housing simulator)
+* We use currently nUnit and Moq frameworks for TDD however we welcome other frameworks as well such as xUnit,MSTest etc for .net core.
+* Tests per class need to cover both ‘happy’ and ‘sad’ scenarios
+* Tests that need to be included are (but not limited to):
+     * Test for a successful, populated response.
+     * Test for a successful, empty response.
+     * Test for a scenario when exception is thrown.
+
+### Working with housing data (Universal housing simulator)
+
 A simulated testing version of UHT and UHW live databases - the integrated housing management application - is available for developers. The purpose of the simulator is to provide a mirror of the UH database structure and schema. It is used for testing purposes so we wouldn’t interact with the actual UHW and UHT database.
  
 The project produces two versions:
-an empty one, used as part of TDD 
-a  ‘loaded’ one containing real anonymised data
+* an empty one, used as part of TDD 
+* a ‘loaded’ one containing real anonymised data
 
 Those versions are saved in images in an ECR repository.  The docker-compose.yml file specifies the image that the given API is pointing to. Example is provided below:
 
-
-We always specify the image tag after the name of the repository. Not doing so would make your API use the latest available image, which might have breaking changes. 
+**_We always specify the image tag after the name of the repository_**. Not doing so would make your API use the latest available image, which might have breaking changes. 
 
 When you run docker-compose up command locally, docker spins up both the API and the UH simulator database that is used throughout testing
 
 Once APIs are deployed to our development environment, we use an AWS RDS version of the UH simulator. 
-It's populated UH simulator with real anonymised data
-To use that version, the correct connection string needs to be provided in the ‘Parameter Store’.
+    * It's populated UH simulator with real anonymised data
+    * To use that version, the correct connection string needs to be provided in the ‘Parameter Store’.
 
 The UH simulator DB was produced and maintained via a Ruby project. More on how it works can be found here.  
 
-Folder structure
+### Folder structure
+
+Principle: Structure your APIs in this way so that Hackney can support them, unless there is good reason not to
 Based on this Clean Architecture methodology, our project folders are structured in the following way: 
-Boundary
-Holds classes specifying the request and response objects of the API.
-Controllers 
-Holds the controller classes
-By default, BaseController.cs and HealthCheckController.cs should be included in your project
-Domain
-Holds the model class defining the domain object returned to the consumer of the API 
-Gateway
-Holds the class responsible for establishing connection with the data source and retrieving/inserting/updating data queries to perform the given action against the data source 
-Infrastructure
-Holds the model classes representing the domain object as it is in the data source
-Use Cases 
-Holds the classes responsible for invoking the gateway logic and doing any data pre and post-processing before returning it to the controller
+
+* Boundary
+     * Holds classes specifying the request and response objects of the API.
+
+* Controllers 
+     * Holds the controller classes
+          * By default, BaseController.cs and HealthCheckController.cs should be included in your project
+* Domain
+     * Holds the model class defining the domain object returned to the consumer of the API 
+
+* Gateway
+     * Holds the class responsible for establishing connection with the data source and retrieving/inserting/updating data queries to perform the given action against the data source 
+
+* Infrastructure
+     * Holds the model classes representing the domain object as it is in the data source
+
+* Use Cases 
+     * Holds the classes responsible for invoking the gateway logic and doing any data pre and post-processing before returning it to the controller
 
 All of the above classes are grouped per version. (e.g. all of the above folders are under a ‘V1’ parent folder)
 
@@ -204,92 +212,124 @@ Example folder hierarchy
 
 
 
-Tests
-The folder hierarchy of the test project should closely match that of the main project folder.  For each of the classes created for the project there should be a corresponding suite of tests.
+* Tests
+   The folder hierarchy of the test project should closely match that of the main project folder.  For each of the classes created for the project there should be a corresponding suite of tests.
 
 Example test project folder hierarchy:
 
 
 
-End-to-end testing (pre-deployment)
+### End-to-end testing (pre-deployment)
+
+_Principle: Tests are automated wherever possible including smoke testing, regression testing, lint testing, contract testing._
+
 All API solutions need to include end-to-end integration tests. The purpose of those is to test the functionality against real (anonymised) data, coming from a local or remote instance of UH simulatoral DB. 
+
 When testing against a local instance of the simulator, we are inserting fake data and testing against it. This means that we are testing against data that we had control over.
+
 Testing against real anonymised data will provide confidence in the sturdiness of the APIs built and will ensure that every scenario is covered.
+
 By default, building the project via docker-compose will create images of the project itself and the UH simulator loaded with anonymised data. We are also exploring with the idea of using a single instance of the UH Simulator hosted in RDS, though both methods of accessing the data source would be equivalent in terms of functionality.
 
-Hosting
 
-Current infrastructure architecture
-https://docs.google.com/document/d/1xmn82dGiubC9oX7AqSO6Ieo6OWJVphT_Qp55kdQBkuc/edit
+### Hosting
 
-Infrastructure as code
-Our API infrastructure is deployed in AWS and we manage it using the Infrastructure as a code tool Terraform. We have a private Github repository with our Terraform project so new additions or modifications to our infrastructure should be worked out using it. More information on the Terraform project here
+_Principle: The API is hosted by Hackney’s AWS account unless there is a good reason not to. _
 
-ECS 
+Current infrastructure [Architecture](https://docs.google.com/document/d/1xmn82dGiubC9oX7AqSO6Ieo6OWJVphT_Qp55kdQBkuc/edit)
+
+
+1. Infrastructure as code
+
+Our API infrastructure is deployed in AWS and we manage it using the Infrastructure as a code tool Terraform. We have a private Github repository with our Terraform project so new additions or modifications to our infrastructure should be worked out using it. More information on the Terraform project [Terraform](https://docs.google.com/document/d/1aUE7VnMvfvbDYVp5Kb8f6D0ALvXidkU4Gbbx4FEY2Cw/edit)
+
+2. ECS 
+
 We use ECS on AWS to run Docker containers in the cloud. This allows us to use the same Docker containers we use in development, for actually serving in production. ECS orchestrates deployments of new images, running them on our own EC2 machines. ECS is a fairly simple and cost effective approach to running Docker in production, and allows us to run containers within our AWS VPC, which has a VPN connection to the Hackney network. It can also be securely connected to our AWS API Gateway without making the EC2 instances public, meaning they are more secure.
 Currently we are using terraform to setup the new applications on ECS. For more details please read ‘Infrastructure as code’.
  
-API Gateway
+3. API Gateway
+
 We use AWS API Gateway to handle requests coming into our platform, validate them, and direct them to the correct application. For example, a request to /income/api/v1/my-cases will be directed to the /api/v1/my-cases route of the Income API.
 Authentication occurs inside the API Gateway too, validating that inbound requests have a valid API Token header, and forbidding them if not. Authenticated requests will be passed onto a load balancer via a VPC Link, which will then pass it onto the most appropriate application server.
 
-Monitoring tools
-Centralised logging
-We use Papertrail as a centralised log platform, as it has a good interface, is easy to use, and is well priced. It allows us to see a stream of logs from a single application, a group of applications, or all applications at once. We can easily search by common references to trace requests across microservices. If you are deployed to the Hackney ECS environment, your service will log to Papertrail automatically. You need to set the Hostname of your container to the name of your service in your task definition.
+### Monitoring tools
+
+_Principle: If Hackney IT is responsible for the delivery or support of the application, Hackney’s monitoring tools need to be used. _
+
+1. Centralised logging
+
+We use [Papertrial](https://papertrailapp.com/) as a centralised log platform, as it has a good interface, is easy to use, and is well priced. It allows us to see a stream of logs from a single application, a group of applications, or all applications at once. We can easily search by common references to trace requests across microservices. If you are deployed to the Hackney ECS environment, your service will log to Papertrail automatically. You need to set the Hostname of your container to the name of your service in your task definition.
  
-Centralised application performance monitoring
-We use New Relic as a centralised application performance monitoring tool, as it is capable of instrumenting applications in many languages, including C# and Ruby. It allows us to see requests going through an application and where time is spent during those requests. For example, if a large SQL call is what is hurting performance. In a .NET application, you install a New Relic Agent on the machine, which will automatically instrument any .NET apps running.  [New Relic Set up Guide].
+2. Centralised application performance monitoring
+
+We use [New Relic](https://newrelic.com/) as a centralised application performance monitoring tool, as it is capable of instrumenting applications in many languages, including C# and Ruby. It allows us to see requests going through an application and where time is spent during those requests. For example, if a large SQL call is what is hurting performance. In a .NET application, you install a New Relic Agent on the machine, which will automatically instrument any .NET apps running.  [New Relic Setup Guide](https://docs.google.com/document/d/1Mew6ZDm-3PbbejiqV8E1qgEIrQmods3AT6-NQqX6yXo/edit).
  
-Centralised uptime monitoring
-We use StatusCake as a centralised uptime monitoring service, as it's a more cost effective solution than competitors for basic service.We configure it to make a simple HTTPS request to an endpoint in each application in each environment, every minute, to track uptime of our services. If the applications go down, automated alerts are sent to responsible team members. This lets them know when they need to take action, and informs them of potential problems in their production environments before users have to raise issues. [StatusCake Setup Guide]
+3. Centralised uptime monitoring
 
-CI/CD Pipeline
-We use CircleCI for CI/CD pipeline. [Why] More information on it here
+We use [StatusCake](https://www.statuscake.com/) as a centralised uptime monitoring service, as it's a more cost effective solution than competitors for basic service.We configure it to make a simple HTTPS request to an endpoint in each application in each environment, every minute, to track uptime of our services. If the applications go down, automated alerts are sent to responsible team members. This lets them know when they need to take action, and informs them of potential problems in their production environments before users have to raise issues. [StatusCake Setup Guide]https://docs.google.com/document/d/1I-8YXnXSDyOol85KlL5ALdxRm92gi2hWzXRIj3tyq2M/edit
+This is directly integrated with Slack channel named as api-healthchecks.
 
+### CI/CD Pipeline
 
+_**Principle: Use Circle CI/CD pipeline to run automated tests and integrate changes into the primary shared repository early and often unless there is good reasons not to.**_
 
-Deploying your API
+We use CircleCI for CI/CD pipeline. 
+More information on it [CircleCI](https://docs.google.com/document/d/1-wWbNTy60dzVv5w5Cx2s_WADCiRmW8jnTtUTkNaH2Jo/edit)
 
-Pre-deployment
+## Deploying your API
+
+### Pre-deployment
+
 Our base API repository already contains a CircleCI folder with a yml file. All api name references need to be changed to the name of the API you are working on.
 Ensure you have added all required CircleCI environment variables. The guide provided earlier in this document describes all required environment variables. 
 
 
-Our deployment pipeline
+### Our deployment pipeline
 
 
-Branching
-We use GitFlow branching strategy
-‘Master’ branch in the API’s GitHub repository represent what code is currently running in production
-Any hotfixes that need to be applied are branched from the ‘master’ branch and then merged into it
-‘Development’ branch represents what is currently deployed to our development environment
-Any few features or bugs are worked on in branches that are branched from ‘development’. No new features/bugs are ever merged straight into ‘master’ branch.
 
-Automated deployment
-After a successful merge of any feature or bug branch into ‘development’ triggers a CircleCI workflow that deploys to our development environment
-This does not require CircleCI authorization step
-Successful merge of ‘development’ or a hotfix branch into ‘master’, triggers a CircleCI workflow of deployment into staging and production
-This involves an authorization step to deploy to staging
-Upon successful staging deployment, the API needs to be tested by the developer
-If changes are as expected, a second authorization needs to be provided to deploy to production
-Following successful deployment to production, please follow the end-to-end testing guide described below.
+### Branching
 
-After code is merged into ‘master’ or ‘development’
-Monitor the workflows via the CircleCI interface to ensure deployment is successful 
+**We use GitFlow branching strategy.**
 
-End-to-end Testing (Post-deployment)
+* ‘Master’ branch in the API’s GitHub repository represent what code is currently running in production
+       * Any hotfixes that need to be applied are branched from the ‘master’ branch and then merged into it.
+
+* ‘Development’ branch represents what is currently deployed to our development environment.
+       * Any few features or bugs are worked on in branches that are branched from ‘development’. No new features/bugs are ever merged straight into ‘master’ branch.
+
+### Automated deployment
+
+* After a successful merge of any feature or bug branch into ‘development’ triggers a CircleCI workflow that deploys to our development environment
+     * This does not require CircleCI authorization step
+
+* Successful merge of ‘development’ or a hotfix branch into ‘master’, triggers a CircleCI workflow of deployment into staging and production.
+     * This involves an authorization step to deploy to staging.
+     * Upon successful staging deployment, the API needs to be tested by the developer.
+     * If changes are as expected, a second authorization needs to be provided to deploy to production.
+     * Following successful deployment to production, please follow the end-to-end testing guide described below.
+
+**After code is merged into ‘master’ or ‘development’.**
+
+* Monitor the workflows via the CircleCI interface to ensure deployment is successful 
+
+### End-to-end Testing (Post-deployment)
+
 Pre-requirements
+
 Production DB credentials need to be requested for the API you are working on
-This is done via Landesk (for UH)
-For CRM 365 credentials, please speak to:
-Mirela Georgieva (mirela.georgieva@hackney.gov.uk)
-Selwyn Preston (selwyn.preston@hackney.gov.uk)
-Matthew Keyworth (matthew.keyworth@hackney.gov.uk) 
+     * This is done via Landesk (for UH)
+     * For CRM 365 credentials, please speak to:
+            * Rashmi Shetty (rashmi.shetty@hackney.gov.uk)
+            * Mirela Georgieva (mirela.georgieva@hackney.gov.uk)
+            * Selwyn Preston (selwyn.preston@hackney.gov.uk)
+            * Matthew Keyworth (matthew.keyworth@hackney.gov.uk) 
 
 Ensure that your API has the correct DB connection string in AWS parameter store
-Open AWS management console and click on ‘Services’
-Go to ‘Systems Manager’
-Click on ‘Parameter store’ (bottom left corner) 
+     * Open AWS management console and click on ‘Services’
+     * Go to ‘Systems Manager’
+     * Click on ‘Parameter store’ (bottom left corner) 
 Locate the production DB connection string for the API you are working on
 Update the connection string to be pointing to a production DB and to include the correct credentials. If unsure of DB server, please consult the production connection strings of any of the other APIs using the same DB as data source
 
