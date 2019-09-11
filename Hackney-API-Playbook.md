@@ -76,9 +76,7 @@ We’ve reached this position after exploring different levels of granularity fo
 
 APIs can be written by any person or agency working under contract to the London Borough of Hackney. Platform APIs are managed by the API Platform Product Owners whilst service APIs are the responsibility of the application manager or software vendor that is responsible for the service. 
 
-The image below illustrates the target architecture:
-
-[Architecture](https://drive.google.com/file/d/1z_AhMogTYDW38i58TwMDHEA-3LASy1gC/edit)
+The image below illustrates the target architecture: [Architecture](https://drive.google.com/file/d/1z_AhMogTYDW38i58TwMDHEA-3LASy1gC/edit)
 
 We’ve written about [what we’ve learnt about APIs](https://docs.google.com/document/d/10C2Ly0uhZ35g-p1215rJhKoRtWkKns5ax2gWOkGDglA/edit) and why we’ve adopted this approach. 
 
@@ -92,13 +90,19 @@ We want our data to be available via REST API wherever there is a user need. We 
 
 ### Establishing the user need
 
+Establishing the user need
+
 Before we write an API we need to establish the user need. Typically, we do this in a Discovery phase when we’re exploring the opportunity to use technology and data to better meet the needs of our residents. Our discovery phase should identify:
+
 * What data we currently hold, where, who needs it and how it’s used
 * The lawful basis for processing this data and any consideration we need to give to privacy impact
 * Whether there are existing APIs that we can re-use
 * Any dependencies on data / reporting / MI with other teams
 
 We typically record the user need through user stories, but this can be decided by individual teams. A prototyping phase might experiment with a stub API so that we can validate the user need. 
+
+_Example user story_
+_As an application developer, I need to be able to retrieve addresses added, deleted or modified in the property gazetteer between 2 dates so that I am assured the data we have is current_
 
 On occasion, we will identify a user need for a platform API that hasn’t yet been fulfilled. This may mean we need to develop an API without a full understanding of the user need, meaning this will need to be iterated subsequently. The API Platform Product Owner makes these decisions on a case-by-case basis, in collaboration with the delivery managers and Data and Insight Manager. 
 
