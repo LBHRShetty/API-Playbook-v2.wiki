@@ -255,7 +255,7 @@ Authentication occurs inside the API Gateway too, validating that inbound reques
 
 ### Monitoring tools
 
-_Principle: If Hackney IT is responsible for the delivery or support of the application, Hackney’s monitoring tools need to be used. _
+_Principle: If Hackney IT is responsible for the delivery or support of the application, Hackney’s monitoring tools need to be used._
 
 1. Centralised logging
 
@@ -321,36 +321,36 @@ Pre-requirements
 Production DB credentials need to be requested for the API you are working on
      * This is done via Landesk (for UH)
      * For CRM 365 credentials, please speak to:
-            * Rashmi Shetty (rashmi.shetty@hackney.gov.uk)
-            * Mirela Georgieva (mirela.georgieva@hackney.gov.uk)
-            * Selwyn Preston (selwyn.preston@hackney.gov.uk)
-            * Matthew Keyworth (matthew.keyworth@hackney.gov.uk) 
+            1. Rashmi Shetty (rashmi.shetty@hackney.gov.uk)
+            2. Mirela Georgieva (mirela.georgieva@hackney.gov.uk)
+            3. Selwyn Preston (selwyn.preston@hackney.gov.uk)
+            4. Matthew Keyworth (matthew.keyworth@hackney.gov.uk) 
 
 Ensure that your API has the correct DB connection string in AWS parameter store
      * Open AWS management console and click on ‘Services’
      * Go to ‘Systems Manager’
      * Click on ‘Parameter store’ (bottom left corner) 
-Locate the production DB connection string for the API you are working on
-Update the connection string to be pointing to a production DB and to include the correct credentials. If unsure of DB server, please consult the production connection strings of any of the other APIs using the same DB as data source
+     * Locate the production DB connection string for the API you are working on
+     * Update the connection string to be pointing to a production DB and to include the correct credentials. If unsure of DB server, please consult the production connection strings of any of the other APIs using the same DB as data source
 
-Ensure that the CircleCI deployment workflow authorization step has been completed. Deployment to production will NOT occur until a manual authorization has been provided in the CircleCI console. Please see below:
+**Ensure that the CircleCI deployment workflow authorization step has been completed**. Deployment to production will NOT occur until a manual authorization has been provided in the CircleCI console. Please see below:
 
 To authorize, click on the underlined step above and authorize the deployment.
 
 Once deployment has been successful, use Postman or any similar tool to invoke the endpoint.
-Where to find endpoint URL
-Log in to AWS management console
-Go to Services -> API Gateway
-On the left side, choose ‘Stages’
-Choose the stage, which you want and navigate to your API resource
+ * Where to find endpoint URL
+   1. Log in to AWS management console
+   2. Go to Services -> API Gateway
+   3. On the left side, choose ‘Stages’
+   4. Choose the stage, which you want and navigate to your API resource
+   5. Copy the invoke URL and replace the ‘{proxy}’ part with the path of the endpoint you wish to invoke’.
 
-Copy the invoke URL and replace the ‘{proxy}’ part with the path of the endpoint you wish to invoke’
-In order to test an API via Postman (or similar), you will require an API key. This guide outlines the steps in order to obtain an API key.
+* In order to test an API via Postman (or similar), you will require an API key. This guide outlines the steps in order to obtain an API key.
 
-Checklist
+### Checklist
 
-Ensure that your API has been deployed to production
-This requires a manual authorization step in CircleCI to allow deployment to production
+* Ensure that your API has been deployed to production
+   - This requires a manual authorization step in CircleCI to allow deployment to production
 Ensure that your API resource in AWS gateway has custom authorizer set up (required for custom API keys that we use). Guide of how to add the authorizer to the API resource can be found here.
 Ensure that you have deployed your AWS gateway to production as changes to the API Gateway are not applied until the gateway it is deployed. If unsure of how to do this or whether it is safe to deploy, please speak to:
 Technical Team:
