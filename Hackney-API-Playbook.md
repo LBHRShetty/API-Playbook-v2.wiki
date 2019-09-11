@@ -362,33 +362,42 @@ Technical Team:
       * Matthew Keyworth [matthew.keyworth@hackney.gov.uk]
 
 * Ensure that you have an API key as described above. 
-Test for a main endpoint (one that retrieves data) and the health check endpoint - both of them should be successfully invoked for testing to pass. 
+* Test for a main endpoint (one that retrieves data) and the health check endpoint - both of them should be successfully invoked for testing to pass. 
 
- 
+## Making decisions about APIs
 
-Making decisions about APIs
 ICT DMT agreed the API standards in autumn 2019 in line with commonly used approaches, particularly:
-12 factor development principles
-GDS API standards
+     * 12 factor development principles
+     * GDS API standards
 
-The design of your API needs to be agreed with:
-API Platform Product Owner
-The Data and Insight team manager
-The Product Owner for the service
-Applications Management (where it connects to a live business system)
-ICT technical architecture and security
-Information governance
+Any revisions to the API standard or the principles within the Playbook only take effect when they are agreed by ICT DMT. 
+
+The design of a Platform API needs to be agreed with:
+    * API Platform Product Owner.
+    * The Data and Insight team manager
+    * The Product Owner for the service
+    * Applications Management (where it connects to a live business system)
+    * ICT technical architecture and security
+    * Information governance
+
+
+The design of a Service API needs to be agreed with:
+    * API Platform Product Owner
+    * The Product Owner for the service
+    * Applications Management (where it connects to a live business system)
+    * ICT technical architecture and security
+    * Information governance (where it deals with personally-identifiable information)
 
 Before the first deployment, you need a change management request (CMR) agreed by the relevant teams. This is likely to require a conversation, including:
-API Platform Product Owner
-The Product Owner for the service
-Applications Management
-ICT technical architecture and security
-Information governance
+    * API Platform Product Owner
+    * The Product Owner for the service
+    * Applications Management
+    * ICT technical architecture and security
+    * Information governance
 
 Subsequent deployments can be made without further change control except where they may have an additional impact on the live environment or architecture of the API or the service. 
 
 An API will be assessed against the standard:
-When a developer review individual pull requests
-As part of the Service Standard assessment, and then published on the API portal 
+   * When a developer review individual pull requests
+   * As part of the Service Standard assessment, and then published on the API portal 
 
