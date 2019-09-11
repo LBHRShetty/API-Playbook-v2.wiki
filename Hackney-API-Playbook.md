@@ -6,63 +6,29 @@ Rashmi Shetty [rashmi.shetty@hackney.gov.uk]
 
 Contents
 
-[[Introduction|### Introduction]]
 
-[[When to write an API|]]
+- [Introduction](#introduction)
+  - [Open source on GitHub](#open-source-on-GitHub)
+  - [Follow the API Guidelines](#follow-the-api-guidelines)
+  - [Test-driven approach](#test-driven-approach)
+  - [12 Factor](#12-factor)
+- [Monitoring](#monitoring)
+  - [Centralised logging](#centralised-logging)
+  - [Centralised application performance monitoring](#centralised-application-performance-monitoring)
+  - [Centralised uptime monitoring](#centralised-uptime-monitoring)
+  - [Centralised exception logging](#centralised-exception-logging)
+  - [Health Checks](#health-checks)
+- [Containers](#containers)
+- [Hosting](#hosting)
+  - [ECS](#ecs)
+  - [API Gateway](#api-gateway)
+  - [Developing for ECS](#developing-for-ecs)
+  - [Future](#future)
+- [Deployment pipeline](#deployment-pipeline)
+- [Documentation standards](#documentation-standards)
+  - [Swagger](#swagger)
 
-[[Establishing the user need|]]
-
-[[Designing your API|]]
-
-[[Building your API|]]
-
-[[Development approach|]]
-
-[[How to write good TDDs|]]
-
-[[Working with housing data (Universal housing simulator)|]]
-
-[[Folder structure|]
-
-[[End-to-end testing (pre-deployment)|]
-
-[[Hosting|]
-
-[[Current infrastructure architecture|]
-
-[[ECS|]
-
-[[API Gateway|]
-
-[[Monitoring tools|]
-
-[[Centralised logging|]
-
-[[Centralised application performance monitoring|]
-
-[[Centralised uptime monitoring|]
-
-[[CI/CD Pipeline|]
-
-[[Deploying your API|]
-
-[[Pre-deployment|]
-
-[[Our deployment pipeline|]
-
-[[Branching|]
-
-[[Automated deployment|]
-
-[[End-to-end Testing (Post-deployment)|]
-
-[[Pre-requirements|]
-
-[[Checklist|]
-
-[[Making decisions about APIs|]
-
-### Introduction
+## Introduction
 
 We have two types of API in Hackney: a set of ‘platform APIs’ which present master data about our people and properties and ‘service APIs’ that provide the information required to enable the delivery of a digital service to our residents and businesses. 
 
@@ -81,7 +47,7 @@ The image below illustrates the target architecture: [Architecture](https://driv
 We’ve written about [what we’ve learnt about APIs](https://docs.google.com/document/d/10C2Ly0uhZ35g-p1215rJhKoRtWkKns5ax2gWOkGDglA/edit) and why we’ve adopted this approach. 
 
 
-### When to write an API
+## When to write an API
 
 We want our data to be available via REST API wherever there is a user need. We are prioritising making data available via APIs where:
 1. Existing line of business applications enable us to develop APIs
@@ -147,10 +113,10 @@ All APIs are run in a containerised environment, each solution (main and tests) 
 
 ### TDD (Test Driven Development)
 We use the Test Driven Development methodology when writing new code, as it makes it easier to build functionality progressively, helps reduce error rate in production, and helps prevent against feature regressions after changes. We use Clean Architecture principles which allows us to easily test each unit of our applications.
+ 
+* How to write good TDDs
 
-### How to write good TDDs
-
-Always follow the triple ‘A’ structure - Arrange, Act, Assert
+    * Always follow the triple ‘A’ structure - Arrange, Act, Assert [AAAs](https://drive.google.com/a/hackney.gov.uk/file/d/13g4UP5kxKziK-BhPxt_s8hIQUTT24hEJ/view?usp=sharing)
 
 The tests you write should drive the code produced, not the other way around - You should always first write the test, see it fail and then write the minimal necessary code to make it pass. Then you can work on refactoring it while making sure the test keeps passing. This ensures that all code written has test coverage. 
 
@@ -165,11 +131,15 @@ The tests you write should drive the code produced, not the other way around - Y
 
 A simulated testing version of UHT and UHW live databases - the integrated housing management application - is available for developers. The purpose of the simulator is to provide a mirror of the UH database structure and schema. It is used for testing purposes so we wouldn’t interact with the actual UHW and UHT database.
  
+[UH Stimulator](https://drive.google.com/a/hackney.gov.uk/file/d/13g4UP5kxKziK-BhPxt_s8hIQUTT24hEJ/view?usp=sharing)
+
+
 The project produces two versions:
 * an empty one, used as part of TDD 
 * a ‘loaded’ one containing real anonymised data
 
 Those versions are saved in images in an ECR repository.  The docker-compose.yml file specifies the image that the given API is pointing to. Example is provided below:
+[docker-compose yml](https://drive.google.com/a/hackney.gov.uk/file/d/1TEaUKmpYzXO1ngVemhhuyqmeBQObKpRB/view?usp=sharing)
 
 **_We always specify the image tag after the name of the repository_**. Not doing so would make your API use the latest available image, which might have breaking changes. 
 
@@ -186,38 +156,32 @@ The UH simulator DB was produced and maintained via a Ruby project. More on how 
 Principle: Structure your APIs in this way so that Hackney can support them, unless there is good reason not to
 Based on this Clean Architecture methodology, our project folders are structured in the following way: 
 
-* Boundary
+* **Boundary**
      * Holds classes specifying the request and response objects of the API.
 
-* Controllers 
+* **Controllers** 
      * Holds the controller classes
           * By default, BaseController.cs and HealthCheckController.cs should be included in your project
-* Domain
+* **Domain**
      * Holds the model class defining the domain object returned to the consumer of the API 
 
-* Gateway
+* **Gateway**
      * Holds the class responsible for establishing connection with the data source and retrieving/inserting/updating data queries to perform the given action against the data source 
 
-* Infrastructure
+* **Infrastructure**
      * Holds the model classes representing the domain object as it is in the data source
 
-* Use Cases 
+* **Use Cases** 
      * Holds the classes responsible for invoking the gateway logic and doing any data pre and post-processing before returning it to the controller
 
 All of the above classes are grouped per version. (e.g. all of the above folders are under a ‘V1’ parent folder)
 
-Example folder hierarchy
+[Example of folder hierarchy](https://drive.google.com/a/hackney.gov.uk/file/d/1arYqOD_A4CcYLkpLgUkoVBFreEPn7TBq/view?usp=sharing)
 
-
-
-
-
-* Tests
+* * Tests
    The folder hierarchy of the test project should closely match that of the main project folder.  For each of the classes created for the project there should be a corresponding suite of tests.
 
-Example test project folder hierarchy:
-
-
+[Example test project folder hierarchy:](https://drive.google.com/a/hackney.gov.uk/file/d/1arYqOD_A4CcYLkpLgUkoVBFreEPn7TBq/view?usp=sharing)
 
 ### End-to-end testing (pre-deployment)
 
@@ -287,7 +251,7 @@ Ensure you have added all required CircleCI environment variables. The guide pro
 
 ### Our deployment pipeline
 
-
+[Deployment Pipeline](https://drive.google.com/a/hackney.gov.uk/file/d/1arYqOD_A4CcYLkpLgUkoVBFreEPn7TBq/view?usp=sharing)
 
 ### Branching
 
