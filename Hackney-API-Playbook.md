@@ -116,38 +116,41 @@ We have provided advice and guidance on how to design your API:
 API Standards
 
 Your API will need to meet the following standards for it to be accepted into service:
-1. There is clear evidence of user need
-2. Publish your code and use open source software to improve transparency, flexibility and accountability
-3. The service meets security guidelines, minimises data collection and reuses existing data to avoid duplication of datasets. You have permission to use the data for this purpose and the approach to access management is consistent with that permission
-4. You have the capacity, resources and technical flexibility to iterate and improve the service frequently.
-5. Work out what success looks like for your service and identify metrics which will tell you what’s working and what can be improved, combined with user research.
+1. There is clear evidence of user need - the API provides the data needed to power one or more digital services.
+2. Publish your code in the open and use open source code to improve transparency, flexibility and accountability. When re-using code ensure that we benefit from the community that support it.
+3. The service meets security guidelines, minimises data collection and reuses existing data to avoid duplication of datasets. You have permission to use the data for this purpose and the approach to access management is consistent with that permission.
+4. You have identified the capacity, resources and technical flexibility to iterate and improve the service frequently.
+5. Work out what success looks like for your service and identify metrics which will tell you what’s working and what can be improved, combined with user research (uptake, calls per hour, availability).
 6. Optimise for performance, minimise service downtime and have a plan to deal with it when it does happen.
-7. Your API is clearly documented and has a named Product Owner
+7. Your API is clearly documented, meets our API design principles and naming conventions and has a named Product Owner.
 8. You have identical staging and production APIs 
-9. Your API meets our naming conventions
-10. You have a clear and secure method of managing access, keys, authentication, users and versioning
+9. You have a clear and secure method of managing access, keys, authentication, users and versioning
+10. The API is developed to the principles in the Playbook and any exceptions have been agreed in advance
 
 ## Development approach
 
 ### Boilerplate Code
 
+**The principle: re-use our boilerplate code unless you can provide clear reasons it doesn’t meet your needs.**
+
 A template is provided on Github that forms the basis for all APIs. This base API contains all the tools to get you up and running quickly, so the first task in the development of any API is to fork the Base API Repo (https://github.com/LBHackney-IT/lbh-base-api) and update to your project name:
 
-Main project and test project folders
-Namespaces in the .cs files (The Namespaces shouldn’t contain dash symbols as it prevents the project from compiling - replace them with underscores. Ex.: “property_api” rather than “property-api”.)
-Project mentions in the dotnet csproj files for project and test solution
-Project mentions in the docker-related files and CircleCI configuration
-Create a public GitHub repo (ensure no secrets are submitted)
+* Main project and test project folders
+* Namespaces in the .cs files (The Namespaces shouldn’t contain dash symbols as it prevents the project from compiling - replace them with underscores. Ex.: “property_api” rather than “property-api”.)
+* Project mentions in the dotnet csproj files for project and test solution
+* Project mentions in the docker-related files and CircleCI configuration
+* Create a public GitHub repo (ensure no secrets are submitted)
 
-Containerisation
-All APIs are run in a containerised environment, each solution (main and tests) do contain a The docker entry point is the docker-compose file and with its current setup it allows to build the project alongside an instance of the UH simulator. The Docker file contained in the base API should be updated to reflect the details of the project it is being used for. More information on how we use Docker here
+### Containerisation
 
-TDD (Test Driven Development)
+All APIs are run in a containerised environment, each solution (main and tests) do contain a The docker entry point is the docker-compose file and with its current setup it allows to build the project alongside an instance of the UH simulator. The Docker file contained in the base API should be updated to reflect the details of the project it is being used for. More information on how we use [Docker](https://docs.google.com/document/d/16HyKtQtUBjz-W9HwIPF4T-CnSe1m8poqCilRtRohZmQ/edit#heading=h.6jjvle8n1rck)
+
+### TDD (Test Driven Development)
 We use the Test Driven Development methodology when writing new code, as it makes it easier to build functionality progressively, helps reduce error rate in production, and helps prevent against feature regressions after changes. We use Clean Architecture principles which allows us to easily test each unit of our applications.
 
-How to write good TDDs
-Always follow the triple ‘A’ structure - Arrange, Act, Assert
+### How to write good TDDs
 
+Always follow the triple ‘A’ structure - Arrange, Act, Assert
 
 The tests you write should drive the code produced, not the other way around - You should always first write the test, see it fail and then write the minimal necessary code to make it pass. Then you can work on refactoring it while making sure the test keeps passing. This ensures that all code written has test coverage. 
 We use nUnit and Moq frameworks for TDD
